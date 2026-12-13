@@ -7,9 +7,8 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Large dataset files
-data/*.csv
-data/**/*.csv
+# Data: large files, downloaded from the official source (see README)
+data/
 
 # Spark
 spark-warehouse/
@@ -17,8 +16,15 @@ metastore_db/
 derby.log/
 *.log
 
+# Secrets and local settings
+.env
+
 # OS
 .DS_Store
 Thumbs.db
+
 # Local editor settings
 .vscode/
+
+# Course handout (kept local)
+*Requirements*Deliverables*.pdf

@@ -1,0 +1,108 @@
+# Short-Video Recommendation System with Apache Spark
+
+Big Data course project. We build a system that recommends, for each user, the short videos
+they are most likely to click, using PySpark and the KuaiRand dataset.
+
+## Phase Status
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| 1. Data collection | `notebooks/01_data_collection.ipynb`, `docs/proposal.md` | Done |
+| 2. Cleaning and Spark transformations | `notebooks/02_data_cleaning.ipynb`, `notebooks/03_spark_transformations.ipynb` | Done |
+| 3. EDA and model | `notebooks/04_eda.ipynb`, `notebooks/05_recommendation_model.ipynb` | Done |
+| 4. Dashboard | `dashboard/app.py` | To do |
+| 5. Report and presentation | `docs/` | To do |
+
+## Results (Phase 3)
+
+Target: predict whether a user clicks a video (`is_click`). Time-based split: features from April 9 to 21,
+training April 22 to May 1, test May 2 to 8.
+
+| Model | AUC (test) | NDCG@10 (test) | AUC (random videos) |
+|---|---|---|---|
+| Popularity (baseline) | 0.665 | 0.836 | 0.541 |
+| ALS (collaborative filtering) | 0.603 | 0.823 | 0.561 |
+| Logistic Regression | 0.717 | 0.838 | 0.646 |
+| **Gradient-Boosted Trees** | **0.741** | **0.850** | **0.668** |
+
+GBT accuracy on the test week is 67.4%, compared with 55.1% for always predicting "no click".
+Details are in `notebooks/05_recommendation_model.ipynb`.
+
+## Project Structure
+
+```
+├── data/                         (not in Git, see "Download the data")
+│   ├── raw/                      original CSV files
+│   └── processed/                Parquet files produced by the notebooks
+├── notebooks/
+│   ├── project_utils.py          Spark setup and save helper
+│   ├── 01_data_collection.ipynb  load the CSV files, checks, save as Parquet
+│   ├── 02_data_cleaning.ipynb    clean users, videos and interactions
+│   ├── 03_spark_transformations.ipynb  filter, groupBy, join, Spark SQL, Window
+│   ├── 04_eda.ipynb              charts and findings
+│   ├── 05_recommendation_model.ipynb   ALS, Logistic Regression, GBT, evaluation
+│   └── legacy/                   first exploration notebooks
+├── dashboard/                    Streamlit app (Phase 4)
+├── docs/
+│   ├── proposal.md               project proposal
+│   └── figures/                  charts saved by the notebooks
+└── requirements.txt
+```
+
+## Requirements
+
+- Python 3.11 or newer (tested on 3.13)
+- Java 17 or 21 (needed by Spark)
+- About 500 MB of free disk space
+
+## Setup
+
+### 1. Install the libraries
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\activate
+```
+
+```powershell
+pip install -r requirements.txt
+```
+
+### 2. Download the data (47 MB)
+
+```powershell
+Invoke-WebRequest "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz?download=1" -OutFile KuaiRand-Pure.tar.gz
+```
+
+```powershell
+tar -xzf KuaiRand-Pure.tar.gz
+```
+
+```powershell
+New-Item -ItemType Directory -Force data\raw
+```
+
+```powershell
+Move-Item KuaiRand-Pure\data\*.csv data\raw\
+```
+
+### 3. Run the notebooks in order
+
+Open the `notebooks` folder in Jupyter or VS Code and run the notebooks in order (01, 02, 03, 04, 05).
+Each notebook saves its output to `data/processed`, and the next one reads it.
+
+## Notes for Windows
+
+- **Computer name with `_`:** Spark rejects it. `project_utils.py` fixes this automatically.
+- **No `winutils.exe` needed:** Parquet files are saved with `pyarrow` instead of `df.write`.
+
+## Data Source
+
+KuaiRand-Pure, license CC BY-SA 4.0
+https://kuairand.com/
+
+Gao, C. et al. (2022). KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos. CIKM '22.
+https://doi.org/10.1145/3511808.3557624
