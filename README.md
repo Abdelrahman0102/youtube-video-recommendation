@@ -110,6 +110,10 @@ It opens at http://localhost:8501. The dashboard has six pages: Overview, Videos
 Model performance, Recommendations and Key findings, with filters for date, feed, app tab,
 user activity, video length, upload type and user.
 
+Use the **Dark mode** switch in the sidebar to change the theme. Charts are interactive: hover for
+values, click a legend item to highlight one series, and drag on the daily charts to zoom (double-click
+to reset).
+
 ## Notes for Windows
 
 - **Computer name with `_`:** Spark rejects it. `project_utils.py` fixes this automatically.
