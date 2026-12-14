@@ -1,0 +1,6 @@
+# Packages for the dashboard only (used by Streamlit Community Cloud).
+# The full project, with PySpark and the notebooks, uses ../requirements.txt.
+streamlit==1.68.0
+altair==6.4.0
+pandas==2.3.3
+pyarrow==26.0.1
