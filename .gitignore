@@ -7,9 +7,16 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Large dataset files
-data/*.csv
-data/**/*.csv
+# Data: large files, downloaded from the official source (see README).
+# Only the small tables the dashboard reads (about 3.4 MB) are kept, so it can run online.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/dashboard/
+!data/processed/model_metrics.parquet
+!data/processed/feature_importance.parquet
+!data/processed/recommendations.parquet
+!data/processed/confusion_matrix.parquet
 
 # Spark
 spark-warehouse/
@@ -17,8 +24,18 @@ metastore_db/
 derby.log/
 *.log
 
+# Secrets and local settings
+.env
+
 # OS
 .DS_Store
 Thumbs.db
+
 # Local editor settings
 .vscode/
+
+# Course handout (kept local)
+*Requirements*Deliverables*.pdf
+
+# Local tool settings
+.claude/
