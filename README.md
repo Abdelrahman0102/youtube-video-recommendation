@@ -3,6 +3,8 @@
 Big Data course project. We build a system that recommends, for each user, the short videos
 they are most likely to click, using PySpark and the KuaiRand dataset.
 
+**Live dashboard:** https://short-video-recommendation.streamlit.app
+
 ## Phase Status
 
 | Phase | Deliverable | Status |
@@ -102,7 +104,8 @@ Each notebook saves its output to `data/processed`, and the next one reads it.
 
 ### 4. Start the dashboard
 
-From the project root:
+The dashboard is online at https://short-video-recommendation.streamlit.app (Streamlit Community
+Cloud; it may take a minute to wake up after a few quiet days). To run it locally, from the project root:
 
 ```powershell
 streamlit run dashboard/app.py
