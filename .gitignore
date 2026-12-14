@@ -28,3 +28,6 @@ Thumbs.db
 
 # Course handout (kept local)
 *Requirements*Deliverables*.pdf
+
+# Local tool settings
+.claude/

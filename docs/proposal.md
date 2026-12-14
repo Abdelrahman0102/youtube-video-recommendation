@@ -4,6 +4,16 @@
 
 Short-Video Recommendation System with Apache Spark
 
+## Team
+
+| # | Name | Student ID |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+
 ## Problem
 
 Short-video apps have thousands of videos, but each user only watches a few of them.
@@ -18,6 +28,7 @@ based on their past interactions, their profile and the video features.
 | Origin | Kuaishou short-video app |
 | Website | https://kuairand.com/ |
 | Download | https://zenodo.org/records/10439422 |
+| Mirror (Kaggle) | https://www.kaggle.com/datasets/rajandasguptaml/kuairand-pure-unbiased-recommendation-logs |
 | License | CC BY-SA 4.0 |
 | Size | 6 CSV files, about 194 MB |
 | Interactions | 2,622,668 |

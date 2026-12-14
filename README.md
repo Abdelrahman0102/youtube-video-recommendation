@@ -10,12 +10,12 @@ they are most likely to click, using PySpark and the KuaiRand dataset.
 | 1. Data collection | `notebooks/01_data_collection.ipynb`, `docs/proposal.md` | Done |
 | 2. Cleaning and Spark transformations | `notebooks/02_data_cleaning.ipynb`, `notebooks/03_spark_transformations.ipynb` | Done |
 | 3. EDA and model | `notebooks/04_eda.ipynb`, `notebooks/05_recommendation_model.ipynb` | Done |
-| 4. Dashboard | `dashboard/app.py` | To do |
+| 4. Dashboard | `notebooks/06_dashboard_data.ipynb`, `dashboard/app.py` | Done |
 | 5. Report and presentation | `docs/` | To do |
 
 ## Results (Phase 3)
 
-Target: predict whether a user clicks a video (`is_click`). Time-based split: warm-up April 8 to 14,
+Target: predict whether a user clicks a video (`is_click`). Time-based split: warm-up April 9 to 14,
 training April 15 to May 1, test May 2 to 8. Every feature uses only events that happened before
 the impression (point-in-time features with Spark Window functions).
 
@@ -24,9 +24,9 @@ the impression (point-in-time features with Spark Window functions).
 | Popularity (baseline) | 0.673 | 0.840 | 0.545 |
 | ALS (collaborative filtering) | 0.578 | 0.818 | 0.550 |
 | Logistic Regression | 0.757 | 0.838 | 0.700 |
-| **Gradient-Boosted Trees** | **0.761** | **0.842** | **0.709** |
+| **Gradient-Boosted Trees** | **0.761** | **0.842** | **0.710** |
 
-GBT accuracy on the test week is 69.1%, compared with 55.1% for always predicting "no click".
+GBT accuracy on the test week is 69.0%, compared with 55.1% for always predicting "no click".
 Details are in `notebooks/05_recommendation_model.ipynb`.
 
 ## Project Structure
@@ -42,8 +42,11 @@ Details are in `notebooks/05_recommendation_model.ipynb`.
 │   ├── 03_spark_transformations.ipynb  filter, groupBy, join, Spark SQL, Window
 │   ├── 04_eda.ipynb              charts and findings
 │   ├── 05_recommendation_model.ipynb   ALS, Logistic Regression, GBT, evaluation
+│   ├── 06_dashboard_data.ipynb   small Spark-aggregated tables for the dashboard
 │   └── legacy/                   first exploration notebooks
-├── dashboard/                    Streamlit app (Phase 4)
+├── dashboard/
+│   └── app.py                    Streamlit dashboard (Phase 4)
+├── .streamlit/config.toml        dashboard theme
 ├── docs/
 │   ├── proposal.md               project proposal
 │   └── figures/                  charts saved by the notebooks
@@ -92,8 +95,20 @@ Move-Item KuaiRand-Pure\data\*.csv data\raw\
 
 ### 3. Run the notebooks in order
 
-Open the `notebooks` folder in Jupyter or VS Code and run the notebooks in order (01, 02, 03, 04, 05).
+Open the `notebooks` folder in Jupyter or VS Code and run the notebooks in order (01 to 06).
 Each notebook saves its output to `data/processed`, and the next one reads it.
+
+### 4. Start the dashboard
+
+From the project root:
+
+```powershell
+streamlit run dashboard/app.py
+```
+
+It opens at http://localhost:8501. The dashboard has six pages: Overview, Videos, Users,
+Model performance, Recommendations and Key findings, with filters for date, feed, app tab,
+user activity, video length, upload type and user.
 
 ## Notes for Windows
 
