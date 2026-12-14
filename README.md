@@ -11,7 +11,7 @@ they are most likely to click, using PySpark and the KuaiRand dataset.
 | 2. Cleaning and Spark transformations | `notebooks/02_data_cleaning.ipynb`, `notebooks/03_spark_transformations.ipynb` | Done |
 | 3. EDA and model | `notebooks/04_eda.ipynb`, `notebooks/05_recommendation_model.ipynb` | Done |
 | 4. Dashboard | `notebooks/06_dashboard_data.ipynb`, `dashboard/app.py` | Done |
-| 5. Report and presentation | `docs/` | To do |
+| 5. Report and presentation | `docs/Final_Report.pdf`, `docs/Final_Presentation.pptx` | Done |
 
 ## Results (Phase 3)
 
@@ -49,6 +49,8 @@ Details are in `notebooks/05_recommendation_model.ipynb`.
 ├── .streamlit/config.toml        dashboard theme
 ├── docs/
 │   ├── proposal.md               project proposal
+│   ├── Final_Report.docx / .pdf  final report (10 pages)
+│   ├── Final_Presentation.pptx   final presentation (12 slides)
 │   └── figures/                  charts saved by the notebooks
 └── requirements.txt
 ```
