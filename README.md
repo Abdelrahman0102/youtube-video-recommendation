@@ -15,17 +15,18 @@ they are most likely to click, using PySpark and the KuaiRand dataset.
 
 ## Results (Phase 3)
 
-Target: predict whether a user clicks a video (`is_click`). Time-based split: features from April 9 to 21,
-training April 22 to May 1, test May 2 to 8.
+Target: predict whether a user clicks a video (`is_click`). Time-based split: warm-up April 8 to 14,
+training April 15 to May 1, test May 2 to 8. Every feature uses only events that happened before
+the impression (point-in-time features with Spark Window functions).
 
 | Model | AUC (test) | NDCG@10 (test) | AUC (random videos) |
 |---|---|---|---|
-| Popularity (baseline) | 0.665 | 0.836 | 0.541 |
-| ALS (collaborative filtering) | 0.603 | 0.823 | 0.561 |
-| Logistic Regression | 0.717 | 0.838 | 0.646 |
-| **Gradient-Boosted Trees** | **0.741** | **0.850** | **0.668** |
+| Popularity (baseline) | 0.673 | 0.840 | 0.545 |
+| ALS (collaborative filtering) | 0.578 | 0.818 | 0.550 |
+| Logistic Regression | 0.757 | 0.838 | 0.700 |
+| **Gradient-Boosted Trees** | **0.761** | **0.842** | **0.709** |
 
-GBT accuracy on the test week is 67.4%, compared with 55.1% for always predicting "no click".
+GBT accuracy on the test week is 69.1%, compared with 55.1% for always predicting "no click".
 Details are in `notebooks/05_recommendation_model.ipynb`.
 
 ## Project Structure
